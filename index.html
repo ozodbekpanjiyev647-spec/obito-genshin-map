@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Obito Genshin Map</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+    }
+
+    header {
+      padding: 22px 16px;
+      background: #19263a;
+      text-align: center;
+      border-bottom: 2px solid #d7a94b;
+    }
+
+    h1 {
+      color: #e9bd65;
+      font-size: 25px;
+      margin: 5px;
+    }
+
+    .subtitle {
+      color: #bdc8d8;
+      font-size: 13px;
+    }
+
+    main {
+      padding: 18px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .search {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #52627a;
+      background: #202e43;
+      color: white;
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: #202e43;
+      border: 1px solid #455670;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #e9bd65;
+      font-size: 19px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 9px;
+      background: #d7a94b;
+      color: #101827;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .map {
+      height: 220px;
+      border: 2px dashed #d7a94b;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #bdc8d8;
+      padding: 15px;
+      background: #172337;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #9ba9bc;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>OBITO GENSHIN MAP</h1>
+    <div class="subtitle">Teyvat sayohatingiz shu yerdan boshlanadi</div>
+  </header>
+
+  <main>
+    <input
+      class="search"
+      type="search"
+      placeholder="Joy yoki hududni qidirish..."
+    >
+
+    <section class="card">
+      <h2>🌍 Teyvat xaritasi</h2>
+      <div class="map">
+        Xarita shu yerda joylashadi.
+        <br>
+        Keyingi bosqichda interaktiv xarita qo‘shamiz.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📍 Hududlar</h2>
+      <button onclick="showRegion('Mondstadt')">Mondstadt</button>
+      <button onclick="showRegion('Liyue')">Liyue</button>
+      <button onclick="showRegion('Inazuma')">Inazuma</button>
+      <button onclick="showRegion('Sumeru')">Sumeru</button>
+      <button onclick="showRegion('Fontaine')">Fontaine</button>
+      <button onclick="showRegion('Natlan')">Natlan</button>
+      <button onclick="showRegion('Nod-Krai')">Nod-Krai</button>
+      <p id="region">Hududni tanlang.</p>
+    </section>
+
+    <section class="card">
+      <h2>⭐ Obito loyihasi</h2>
+      <p>Genshin Impact uchun yordamchi xarita ilovasi.</p>
+      <p>Versiya: 0.8</p>
+    </section>
+  </main>
+
+  <footer>
+    OBITO GENSHIN MAP © 2026
+  </footer>
+
+  <script>
+    function showRegion(name) {
+      document.getElementById("region").textContent =
+        "Tanlangan hudud: " + name;
+    }
+  </script>
+</body>
+</html>
