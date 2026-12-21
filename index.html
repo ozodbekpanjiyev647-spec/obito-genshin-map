@@ -2,154 +2,239 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Obito Genshin Map</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-    }
-
-    header {
-      padding: 22px 16px;
-      background: #19263a;
-      text-align: center;
-      border-bottom: 2px solid #d7a94b;
-    }
-
-    h1 {
-      color: #e9bd65;
-      font-size: 25px;
-      margin: 5px;
-    }
-
-    .subtitle {
-      color: #bdc8d8;
-      font-size: 13px;
-    }
-
-    main {
-      padding: 18px;
-      max-width: 700px;
-      margin: auto;
-    }
-
-    .search {
-      width: 100%;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid #52627a;
-      background: #202e43;
-      color: white;
-      font-size: 16px;
-      margin-bottom: 18px;
-    }
-
-    .card {
-      background: #202e43;
-      border: 1px solid #455670;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 15px;
-    }
-
-    h2 {
-      color: #e9bd65;
-      font-size: 19px;
-    }
-
-    button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 8px;
-      border: 0;
-      border-radius: 9px;
-      background: #d7a94b;
-      color: #101827;
-      font-weight: bold;
-      font-size: 15px;
-    }
-
-    .map {
-      height: 220px;
-      border: 2px dashed #d7a94b;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #bdc8d8;
-      padding: 15px;
-      background: #172337;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #9ba9bc;
-      font-size: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Obito Genshin Map</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#18263a;text-align:center}
+header h2{margin:0;color:#e7c77a}
+header p{color:#aebbd0;font-size:13px}
+nav{display:flex;gap:8px;padding:12px;overflow:auto}
+button,select,input{border:1px solid #394b63;background:#24344b;color:white;padding:12px;border-radius:9px}
+button{cursor:pointer}
+button:active{opacity:.7}
+main{padding:12px;max-width:700px;margin:auto}
+.panel{background:#1b2a40;padding:15px;border-radius:12px;margin-bottom:13px}
+h3{margin-top:0;color:#e7c77a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#263951;padding:12px;border-radius:9px;text-align:center}
+.stat b{display:block;font-size:22px;color:#e7c77a}
+input,select{width:100%;margin:5px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #394b63}
+.item small{display:block;color:#aebbd0;margin-top:5px}
+.item button{padding:8px}
+.done{color:#7bdba0}
+#mapinfo{text-align:center;padding:25px 10px;color:#bdc9d9}
+a{color:#e7c77a}
+footer{text-align:center;color:#8291a7;padding:20px;font-size:12px}
+</style>
 </head>
-
 <body>
-  <header>
-    <h1>OBITO GENSHIN MAP</h1>
-    <div class="subtitle">Teyvat sayohatingiz shu yerdan boshlanadi</div>
-  </header>
+<header>
+<h2>✦ OBITO GENSHIN MAP ✦</h2>
+<p>Teyvat sarguzashtlari sening nazoratingda</p>
+</header>
 
-  <main>
-    <input
-      class="search"
-      type="search"
-      placeholder="Joy yoki hududni qidirish..."
-    >
+<nav>
+<button onclick="show('home')">Bosh sahifa</button>
+<button onclick="show('items')">Belgilar</button>
+<button onclick="show('backup')">Saqlash</button>
+</nav>
 
-    <section class="card">
-      <h2>🌍 Teyvat xaritasi</h2>
-      <div class="map">
-        Xarita shu yerda joylashadi.
-        <br>
-        Keyingi bosqichda interaktiv xarita qo‘shamiz.
-      </div>
-    </section>
+<main>
+<section id="home">
+<div class="panel">
+<h3>Sayohatchi statistikasi</h3>
+<div class="stats">
+<div class="stat"><b id="total">0</b><small>Jami</small></div>
+<div class="stat"><b id="found">0</b><small>Topilgan</small></div>
+<div class="stat"><b id="left">0</b><small>Qolgan</small></div>
+</div>
+</div>
 
-    <section class="card">
-      <h2>📍 Hududlar</h2>
-      <button onclick="showRegion('Mondstadt')">Mondstadt</button>
-      <button onclick="showRegion('Liyue')">Liyue</button>
-      <button onclick="showRegion('Inazuma')">Inazuma</button>
-      <button onclick="showRegion('Sumeru')">Sumeru</button>
-      <button onclick="showRegion('Fontaine')">Fontaine</button>
-      <button onclick="showRegion('Natlan')">Natlan</button>
-      <button onclick="showRegion('Nod-Krai')">Nod-Krai</button>
-      <p id="region">Hududni tanlang.</p>
-    </section>
+<div class="panel">
+<h3>🗺 Teyvat xaritasi</h3>
+<div id="mapinfo">
+<p>🌍 Teyvat interaktiv xaritasi</p>
+<p>Xaritani ochib, kerakli joylarni kuzating.</p>
+<a href="https://act.hoyolab.com/ys/app/interactive-map/index.html" target="_blank">Rasmiy interaktiv xaritani ochish ↗</a>
+</div>
+</div>
 
-    <section class="card">
-      <h2>⭐ Obito loyihasi</h2>
-      <p>Genshin Impact uchun yordamchi xarita ilovasi.</p>
-      <p>Versiya: 0.8</p>
-    </section>
-  </main>
+<div class="panel">
+<h3>➕ Yangi belgi qo‘shish</h3>
+<input id="newname" placeholder="Masalan: Anemoculus">
+<select id="newtype">
+<option value="Sandiq">Sandiq</option>
+<option value="Oculi">Oculi</option>
+<option value="Ruda">Ruda</option>
+<option value="Material">Material</option>
+<option value="Boshqa">Boshqa</option>
+</select>
+<button onclick="addItem()" style="width:100%">+ Qo‘shish</button>
+</div>
+</section>
 
-  <footer>
-    OBITO GENSHIN MAP © 2026
-  </footer>
+<section id="items" style="display:none">
+<div class="panel">
+<h3>Belgilar ro‘yxati</h3>
+<input id="search" placeholder="Qidirish..." oninput="render()">
+<select id="filter" onchange="render()">
+<option value="Hammasi">Barcha belgilar</option>
+<option>Sandiq</option>
+<option>Oculi</option>
+<option>Ruda</option>
+<option>Material</option>
+<option>Boshqa</option>
+</select>
+<div id="list"></div>
+</div>
+</section>
 
-  <script>
-    function showRegion(name) {
-      document.getElementById("region").textContent =
-        "Tanlangan hudud: " + name;
-    }
-  </script>
+<section id="backup" style="display:none">
+<div class="panel">
+<h3>💾 Ma'lumotlarni saqlash</h3>
+<p>Belgilar telefoningiz xotirasida saqlanadi.</p>
+<button onclick="backup()" style="width:100%">Zaxira nusxasini yuklash</button>
+<p>Oldingi nusxani tiklash:</p>
+<input type="file" id="restore" accept=".json">
+<button onclick="restoreData()" style="width:100%">Tiklash</button>
+</div>
+</section>
+</main>
+
+<footer>OBITO GENSHIN MAP • v0.8</footer>
+
+<script>
+let items=[];
+try{
+items=JSON.parse(localStorage.getItem("obitoMapData")||"[]");
+if(!Array.isArray(items))items=[];
+}catch(e){items=[];}
+
+function save(){
+localStorage.setItem("obitoMapData",JSON.stringify(items));
+update();
+}
+
+function show(page){
+["home","items","backup"].forEach(id=>{
+document.getElementById(id).style.display=id===page?"block":"none";
+});
+if(page==="items")render();
+update();
+}
+
+function addItem(){
+let name=document.getElementById("newname").value.trim();
+let type=document.getElementById("newtype").value;
+if(!name){alert("Belgi nomini yozing!");return;}
+items.push({
+id:Date.now()+Math.random(),
+name:name,
+type:type,
+found:false,
+time:0
+});
+document.getElementById("newname").value="";
+save();
+alert("Belgi qo‘shildi!");
+}
+
+function toggle(id){
+let item=items.find(x=>x.id===id);
+if(!item)return;
+item.found=!item.found;
+item.time=item.found?Date.now():0;
+save();
+render();
+}
+
+function removeItem(id){
+if(!confirm("Bu belgini o‘chirasizmi?"))return;
+items=items.filter(x=>x.id!==id);
+save();
+render();
+}
+
+function render(){
+let list=document.getElementById("list");
+let q=document.getElementById("search").value.toLowerCase();
+let f=document.getElementById("filter").value;
+list.innerHTML="";
+let filtered=items.filter(x=>
+x.name.toLowerCase().includes(q)&&
+(f==="Hammasi"||x.type===f)
+);
+if(!filtered.length){
+list.innerHTML="<p>Hozircha belgi topilmadi.</p>";
+return;
+}
+filtered.forEach(x=>{
+let div=document.createElement("div");
+div.className="item";
+let info=document.createElement("div");
+let name=document.createElement("strong");
+name.textContent=x.name;
+let small=document.createElement("small");
+small.textContent=x.type;
+if(x.found){
+let status=document.createElement("small");
+status.className="done";
+status.textContent="✓ Topilgan";
+info.append(name,small,status);
+}else{
+info.append(name,small);
+}
+let actions=document.createElement("div");
+let btn=document.createElement("button");
+btn.textContent=x.found?"↩":"✓";
+btn.onclick=()=>toggle(x.id);
+let del=document.createElement("button");
+del.textContent="✕";
+del.onclick=()=>removeItem(x.id);
+actions.append(btn,del);
+div.append(info,actions);
+list.append(div);
+});
+}
+
+function update(){
+let found=items.filter(x=>x.found).length;
+document.getElementById("total").textContent=items.length;
+document.getElementById("found").textContent=found;
+document.getElementById("left").textContent=items.length-found;
+}
+
+function backup(){
+let blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="obito-genshin-backup.json";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+function restoreData(){
+let file=document.getElementById("restore").files[0];
+if(!file){alert("Avval JSON faylini tanlang.");return;}
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let data=JSON.parse(reader.result);
+if(!Array.isArray(data))throw Error();
+items=data;
+save();
+alert("Ma'lumotlar tiklandi!");
+}catch(e){alert("Fayl noto‘g‘ri!");}
+};
+reader.readAsText(file);
+}
+
+update();
+</script>
 </body>
 </html>
